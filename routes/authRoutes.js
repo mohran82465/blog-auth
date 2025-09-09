@@ -1,0 +1,16 @@
+import express from 'express'; 
+import { isAuthenticted, login, logout, register, resetPassword, sendResetOpt, sendVerifyOtp, verifyEmail } from '../controllers/authController.js';
+import userAuth from "../middleware/userAuth.js"
+const authRouter = express.Router(); 
+
+authRouter.post('/register', register); 
+authRouter.post('/login', login); 
+authRouter.post('/logout', logout); 
+authRouter.post('/send-verify-otp', userAuth, sendVerifyOtp);
+authRouter.post('/verify-account', userAuth, verifyEmail);
+authRouter.get('/is-auth', userAuth, isAuthenticted);
+authRouter.post('/send-reset-otp',  sendResetOpt);
+authRouter.post('/reset-password',  resetPassword);
+
+
+export default authRouter; 
